@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun Elok 💙</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    background: url('elok.jpg') center/cover no-repeat fixed;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Overlay lembut agar teks tetap terlihat */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 60, 100, 0.45);
+    z-index: 1;
+  }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  h2 {
+    font-weight: 300;
+    font-size: 1.3em;
+    opacity: 0.9;
+    animation: fadeIn 3s ease forwards;
+  }
+
+  .from {
+    margin-top: 25px;
+    font-size: 1em;
+    font-style: italic;
+    opacity: 0.9;
+    animation: fadeIn 4s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  @keyframes float {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+  }
+
+  /* Balon animasi */
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 40px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(173, 216, 230, 0.8);
+    animation: rise 10s linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes rise {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(-110vh) rotate(360deg);}
+  }
+
+  /* Tombol musik */
+  .music-btn {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 3;
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .music-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- Animasi balon -->
+<script>
+for (let i = 0; i < 20; i++) {
+  const b = document.createElement('div');
+  b.classList.add('balloon');
+  b.style.left = Math.random() * 100 + 'vw';
+  b.style.animationDuration = 6 + Math.random() * 8 + 's';
+  b.style.background = `hsl(${200 + Math.random()*50}, 70%, 75%)`;
+  document.body.appendChild(b);
+}
+</script>
+
+<!-- Konten utama -->
+<div class="content">
+  <h1>Selamat Ulang Tahun, Elok 🎂</h1>
+  <h2>Semoga hari-harimu seindah langit biru yang kamu sukai,<br>
+  penuh tawa, cahaya, dan cinta yang lembut menyertai 💙</h2>
+  <div class="from">— Abang gantengmu, Nauval 😎</div>
+</div>
+
+<!-- Musik -->
+<audio id="music" loop>
+  <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<script>
+let playing = false;
+const music = document.getElementById('music');
+function toggleMusic() {
+  if (!playing) {
+    music.play();
+    playing = true;
+    event.target.innerText = '⏸ Pause Music';
+  } else {
+    music.pause();
+    playing = false;
+    event.target.innerText = '🎵 Play Music';
+  }
+}
+</script>
+
+</body>
+</html>
